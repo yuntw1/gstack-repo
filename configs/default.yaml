@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────
+#  대회 당일 이 파일만 수정하면 됨. 코드 건드리지 말것.
+# ─────────────────────────────────────────────
+
+# ── 경로 ──────────────────────────────────────
+data:
+  raw_dir: "data/raw"           # 원본 오디오 폴더
+  meta_csv: "data/meta.csv"     # columns: filepath, label, group_id (녹음 출처)
+  cache_dir: "data/mel_cache"   # 전처리된 mel .npy 저장 위치
+  submit_csv: "data/sample_submission.csv"
+
+# ── 오디오 / Mel ──────────────────────────────
+audio:
+  sample_rate: 22050
+  clip_sec: 4.0                 # 고정 윈도우 길이(초)
+  n_mels: 128
+  n_fft: 1024
+  hop_length: 512
+  fmin: 0
+  fmax: null                    # null = sr/2
+
+# ── 학습 ──────────────────────────────────────
+train:
+  model: "efficientnet_b2"      # efficientnet_b2 | ast | cnn14 | convnext_small
+  pretrained: true
+  num_classes: null             # null → meta.csv에서 자동 감지
+  n_folds: 5
+  fold: 0                       # 단일 fold 학습시
+  epochs: 30
+  batch_size: 64
+  lr: 1e-4
+  weight_decay: 1e-4
+  label_smoothing: 0.1
+  amp: true                     # bf16 AMP (A100 최적)
+  num_workers: 2
+  seed: 42
+
+# ── 증강 (GPU에서 실행) ────────────────────────
+augment:
+  spec_aug:
+    enabled: true
+    freq_mask_param: 24         # mel bin 수의 ~20%
+    time_mask_param: 64
+    num_masks: 2
+  mixup_alpha: 0.4              # 0 = 비활성화
+
+# ── 앙상블 / TTA ──────────────────────────────
+infer:
+  tta_n_crops: 5                # 0 = 비활성화
+  ensemble_weights: []          # [] = 균등 가중치 (OOF 자동 계산도 지원)
+
+# ── 저장 ──────────────────────────────────────
+output:
+  dir: "outputs"
+  experiment: "exp01"

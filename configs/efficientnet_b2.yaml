@@ -1,0 +1,26 @@
+# 트랙 A: EfficientNet-B2 + mel (ImageNet 사전학습)
+# 사람3 담당 — mel 해상도·증강 실험
+
+defaults:
+  - default
+
+train:
+  model: "efficientnet_b2"
+  pretrained: true
+  epochs: 30
+  batch_size: 64
+  lr: 3e-4
+
+audio:
+  n_mels: 128
+  clip_sec: 4.0
+
+augment:
+  spec_aug:
+    freq_mask_param: 24
+    time_mask_param: 64
+    num_masks: 2
+  mixup_alpha: 0.4
+
+output:
+  experiment: "effb2"

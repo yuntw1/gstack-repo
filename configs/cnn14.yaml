@@ -1,0 +1,28 @@
+# 트랙 C: CNN14 (PANNs, 오디오 사전학습)
+# 오디오 특화 사전학습, EfficientNet과 다른 패밀리 → 앙상블 다양성 확보
+
+defaults:
+  - default
+
+train:
+  model: "cnn14"
+  pretrained: true
+  epochs: 30
+  batch_size: 64
+  lr: 1e-4
+
+audio:
+  n_mels: 64           # CNN14 원본 설정
+  n_fft: 1024
+  hop_length: 320
+  clip_sec: 4.0
+
+augment:
+  spec_aug:
+    freq_mask_param: 10
+    time_mask_param: 50
+    num_masks: 2
+  mixup_alpha: 0.4
+
+output:
+  experiment: "cnn14"

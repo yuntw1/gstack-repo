@@ -1,0 +1,26 @@
+# 트랙 B: AST (Audio Spectrogram Transformer, 오디오 사전학습)
+# 사람2 담당 — 오디오 가중치 허용 규칙 확인 후 사용
+
+defaults:
+  - default
+
+train:
+  model: "ast"
+  pretrained: true
+  epochs: 20           # 파인튜닝은 epoch 적어도 충분
+  batch_size: 32       # ViT계열 메모리 많이 씀
+  lr: 1e-4
+
+audio:
+  n_mels: 128
+  clip_sec: 4.0
+
+augment:
+  spec_aug:
+    freq_mask_param: 24
+    time_mask_param: 64
+    num_masks: 1       # 트랜스포머는 마스킹 약하게
+  mixup_alpha: 0.2
+
+output:
+  experiment: "ast"
